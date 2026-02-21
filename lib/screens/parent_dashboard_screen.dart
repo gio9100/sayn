@@ -31,7 +31,9 @@ class _ParentDashboardScreenState extends State<ParentDashboardScreen> {
   Future<void> _loadData() async {
     setState(() => _loading = true);
     try {
-      final list = await DatabaseHelper.instance.getStudentsOfParent(widget.parent.id!);
+      final list = await DatabaseHelper.instance.getStudentsOfParent(
+        widget.parent.id!,
+      );
       setState(() {
         _children = list;
         _loading = false;
@@ -39,9 +41,9 @@ class _ParentDashboardScreenState extends State<ParentDashboardScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _loading = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error al cargar hijos: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error al cargar hijos: $e')));
       }
     }
   }
@@ -79,8 +81,8 @@ class _ParentDashboardScreenState extends State<ParentDashboardScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _children.isEmpty
-              ? _buildEmptyState()
-              : _buildChildrenList(),
+          ? _buildEmptyState()
+          : _buildChildrenList(),
     );
   }
 
@@ -96,7 +98,10 @@ class _ParentDashboardScreenState extends State<ParentDashboardScreen> {
             const SizedBox(height: 20),
             Text(
               'No tienes hijos vinculados',
-              style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.bold),
+              style: GoogleFonts.poppins(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const Text(
               'Pide en el area administrativa que vinculen la matricula de tu hijo a tu cuenta.',
@@ -104,10 +109,7 @@ class _ParentDashboardScreenState extends State<ParentDashboardScreen> {
               style: TextStyle(color: Colors.grey),
             ),
             const SizedBox(height: 30),
-            ElevatedButton(
-              onPressed: _loadData,
-              child: const Text('RECARGAR'),
-            ),
+            ElevatedButton(onPressed: _loadData, child: const Text('RECARGAR')),
           ],
         ),
       ),
@@ -116,7 +118,8 @@ class _ParentDashboardScreenState extends State<ParentDashboardScreen> {
 
   // Lista de hijos con su info y graficas rapidas
   Widget _buildChildrenList() {
-    return ListView.primary(
+    return ListView(
+      primary: true,
       padding: const EdgeInsets.all(16),
       children: [
         Padding(
@@ -131,7 +134,7 @@ class _ParentDashboardScreenState extends State<ParentDashboardScreen> {
             ),
           ),
         ),
-        ..._children.map((child) => _ChildCard(student: child)).toList(),
+        ..._children.map((child) => _ChildCard(student: child)),
       ],
     );
   }
@@ -160,7 +163,9 @@ class _ChildCardState extends State<_ChildCard> {
   }
 
   Future<void> _loadDetails() async {
-    final list = await DatabaseHelper.instance.getStudentAttendance(widget.student.id);
+    final list = await DatabaseHelper.instance.getStudentAttendance(
+      widget.student.id,
+    );
     int a = 0, f = 0, j = 0;
     for (var r in list) {
       if (r.status == 'ASISTENCIA') a++;
@@ -214,7 +219,10 @@ class _ChildCardState extends State<_ChildCard> {
                       ),
                       Text(
                         'Matricula: ${widget.student.id} | ${widget.student.specialty}',
-                        style: const TextStyle(color: Colors.grey, fontSize: 13),
+                        style: const TextStyle(
+                          color: Colors.grey,
+                          fontSize: 13,
+                        ),
                       ),
                     ],
                   ),
@@ -231,9 +239,17 @@ class _ChildCardState extends State<_ChildCard> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _StatItem(label: 'ASISTENCIAS', count: _asistencias, color: Colors.green),
+                _StatItem(
+                  label: 'ASISTENCIAS',
+                  count: _asistencias,
+                  color: Colors.green,
+                ),
                 _StatItem(label: 'FALTAS', count: _faltas, color: Colors.red),
-                _StatItem(label: 'JUSTIFICADOS', count: _justificados, color: Colors.blue),
+                _StatItem(
+                  label: 'JUSTIFICADOS',
+                  count: _justificados,
+                  color: Colors.blue,
+                ),
               ],
             ),
           ),
@@ -266,10 +282,16 @@ class _ChildCardState extends State<_ChildCard> {
                         title: Text(_formatDate(r.timestamp)),
                         subtitle: Text('Estado: ${r.status}'),
                         trailing: Icon(
-                          r.status == 'ASISTENCIA' ? Icons.check_circle : 
-                          r.status == 'FALTA' ? Icons.cancel : Icons.info,
-                          color: r.status == 'ASISTENCIA' ? Colors.green : 
-                                 r.status == 'FALTA' ? Colors.red : Colors.blue,
+                          r.status == 'ASISTENCIA'
+                              ? Icons.check_circle
+                              : r.status == 'FALTA'
+                              ? Icons.cancel
+                              : Icons.info,
+                          color: r.status == 'ASISTENCIA'
+                              ? Colors.green
+                              : r.status == 'FALTA'
+                              ? Colors.red
+                              : Colors.blue,
                         ),
                       );
                     },
@@ -298,7 +320,11 @@ class _StatItem extends StatelessWidget {
   final int count;
   final Color color;
 
-  const _StatItem({required this.label, required this.count, required this.color});
+  const _StatItem({
+    required this.label,
+    required this.count,
+    required this.color,
+  });
 
   @override
   Widget build(BuildContext context) {

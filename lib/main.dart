@@ -5,14 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 // Para la base de datos en Windows/Linux/Mac
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-// La pantalla de login es lo primero que ve el usuario
-import 'screens/login_screen.dart';
 // Para que las fechas salgan en espanol
 import 'package:intl/date_symbol_data_local.dart';
 // La splash de flutter_native_splash
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'screens/role_select_screen.dart'; // Importamos la nueva pantalla de inicio
-import 'services/database_helper.dart';
 
 // Aqui empieza todo, el main pa los que no saben
 void main() async {
@@ -63,7 +60,6 @@ class SayncApp extends StatelessWidget {
           onSecondary: Colors.white,
           surface: Colors.white,
           onSurface: Colors.black,
-          background: Colors.white,
         ),
         // Fondo blanco limpiecito
         scaffoldBackgroundColor: Colors.white,
