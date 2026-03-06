@@ -80,8 +80,4 @@ Relación muchos-a-muchos entre padres y alumnos para que un padre pueda ver a v
 
 ---
 
-## ✍️ Notas de Desarrollo (Comentarios)
-Todo el código fuente ha sido redactado con **comentarios informales y fáciles de leer** para que cualquier desarrollador entienda la lógica del negocio "en lenguaje humano" sin complicaciones técnicas innecesarias.
 
----
-© 2024 SAYNC Project - CBTIS 52
